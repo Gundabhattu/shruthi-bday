@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --glamour-pink: #FFD1DC;
+  --soft-rose: #F8C8DC;
+  --deep-blush: #DE5D83;
+  --ivory-pearl: #FFF9F9;
+}
+
+@layer base {
+  body {
+    @apply bg-[#FFF9F9] text-[#8B4C56] antialiased overflow-x-hidden;
+    font-family: 'Playfair Display', serif;
+  }
+  
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    @apply tracking-tight;
+  }
+  
+  p {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .bg-mesh-gradient {
+    background-color: #FAF9F6;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(340, 100%, 93%, 1) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(330, 100%, 96%, 1) 0, transparent 50%), 
+      radial-gradient(at 100% 100%, hsla(320, 100%, 94%, 1) 0, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(350, 100%, 91%, 0.5) 0, transparent 50%);
+    position: relative;
+  }
+
+  .bg-mesh-gradient::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    background-image: url("https://www.transparenttextures.com/patterns/p6-mini.png");
+  }
+
+  .pinterest-card {
+    @apply bg-white/40 backdrop-blur-md border border-white/20 rounded-3xl shadow-xl transition-all duration-500 hover:shadow-2xl hover:scale-[1.02] overflow-hidden;
+  }
+
+  .glass-nav {
+    @apply bg-white/20 backdrop-blur-xl border-b border-white/10;
+  }
+
+  .btn-luxury {
+    @apply px-8 py-3 bg-gradient-to-r from-[#FFD1DC] to-[#F8C8DC] text-[#8B4C56] rounded-full font-medium shadow-md hover:shadow-lg transition-all active:scale-95 border border-white/30;
+  }
+
+  /* Custom Glow for the Magic Button */
+  .screen-glow {
+    box-shadow: 0 0 50px 20px rgba(255, 209, 220, 0.4);
+    animation: pulse-glow 2s infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 50px 20px rgba(255, 209, 220, 0.4); }
+    50% { box-shadow: 0 0 80px 40px rgba(255, 209, 220, 0.6); }
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-[#FFD1DC] rounded-full;
+}
+
+.snap-container {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+}
