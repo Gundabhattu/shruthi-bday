@@ -8,6 +8,7 @@
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,
+    "suppressImplicitAnyIndexErrors": true,
     "noEmit": true,
     "incremental": true,
     "module": "esnext",
@@ -20,6 +21,7 @@
     "paths": {
       "@/*": ["./src/*"]
     },
+    "types": ["node"],
     "plugins": [
       {
         "name": "next"

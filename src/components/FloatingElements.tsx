@@ -18,26 +18,25 @@ export default function FloatingElements() {
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
       {elements.map((el, i) => (
-        <motion.div
-          key={i}
-          className="absolute text-2xl"
-          style={{ top: el.top, left: el.left }}
-          initial={{ opacity: 0 }}
-          animate={{
-            y: [0, -60, 0],
-            rotate: [0, 45, 0],
-            opacity: [0.05, 0.15, 0.05],
-            scale: [1, 1.2, 1]
-          }}
-          transition={{
-            duration: 10 + i,
-            repeat: Infinity,
-            delay: el.delay,
-            ease: "easeInOut"
-          }}
-        >
-          {el.emoji}
-        </motion.div>
+        <div key={i} className="absolute text-2xl" style={{ top: el.top, left: el.left }}>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{
+              y: [0, -60, 0],
+              rotate: [0, 45, 0],
+              opacity: [0.05, 0.15, 0.05],
+              scale: [1, 1.2, 1]
+            }}
+            transition={{
+              duration: 10 + i,
+              repeat: Infinity,
+              delay: el.delay,
+              ease: "easeInOut"
+            } as any}
+          >
+            {el.emoji}
+          </motion.div>
+        </div>
       ))}
     </div>
   )
